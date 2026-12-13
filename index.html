@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Finanzas</title>
+  <meta name="description" content="Tus gastos e ingresos, simples y claros.">
+  <meta name="theme-color" content="#eef0f3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Finanzas">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="titles">
+      <p class="eyebrow" id="greeting">Hola</p>
+      <h1 id="viewTitle">Resumen</h1>
+    </div>
+    <div class="month glass" id="monthPicker">
+      <button type="button" id="prevMonth" aria-label="Mes anterior">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <span id="monthLabel"></span>
+      <button type="button" id="nextMonth" aria-label="Mes siguiente">
+        <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- INICIO -->
+    <section class="view active" id="view-home" data-title="Resumen">
+      <article class="card glass hero">
+        <p class="label">Saldo del mes</p>
+        <p class="hero-number" id="heroBalance">$ 0</p>
+        <div class="hero-split">
+          <div class="mini">
+            <span class="mini-icon up" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+            </span>
+            <div><p class="label">Ingresos</p><p class="mini-value" id="heroIncome">$ 0</p></div>
+          </div>
+          <div class="mini">
+            <span class="mini-icon down" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </span>
+            <div><p class="label">Gastos</p><p class="mini-value" id="heroExpense">$ 0</p></div>
+          </div>
+        </div>
+        <div class="meter" id="heroMeterWrap">
+          <div class="meter-track"><div class="meter-fill" id="heroMeter"></div></div>
+          <p class="meter-text" id="heroMeterText"></p>
+        </div>
+      </article>
+
+      <article class="card glass">
+        <div class="card-head">
+          <h2>Gastos por categoría</h2>
+          <button type="button" class="link" data-goto="charts">Ver más</button>
+        </div>
+        <div class="donut-row" id="homeDonutRow">
+          <div class="donut-wrap small" id="homeDonut"></div>
+          <ul class="legend" id="homeLegend"></ul>
+        </div>
+      </article>
+
+      <article class="card glass">
+        <div class="card-head">
+          <h2>Últimos movimientos</h2>
+          <button type="button" class="link" data-goto="list">Ver todos</button>
+        </div>
+        <ul class="tx-list" id="homeRecent"></ul>
+      </article>
+    </section>
+
+    <!-- MOVIMIENTOS -->
+    <section class="view" id="view-list" data-title="Movimientos">
+      <div class="toolbar">
+        <label class="search glass">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+          <input type="search" id="search" placeholder="Buscar" autocomplete="off">
+        </label>
+        <div class="segmented glass" id="listFilter" role="tablist">
+          <button type="button" class="active" data-filter="all">Todos</button>
+          <button type="button" data-filter="gasto">Gastos</button>
+          <button type="button" data-filter="ingreso">Ingresos</button>
+        </div>
+      </div>
+      <div id="groupedList"></div>
+    </section>
+
+    <!-- GRÁFICOS -->
+    <section class="view" id="view-charts" data-title="Gráficos">
+      <div class="stats">
+        <div class="stat glass"><p class="label">Gasto diario promedio</p><p class="stat-value" id="statDaily">—</p></div>
+        <div class="stat glass"><p class="label">Mayor gasto</p><p class="stat-value" id="statMax">—</p><p class="stat-sub" id="statMaxSub"></p></div>
+        <div class="stat glass"><p class="label">Ahorro</p><p class="stat-value" id="statSave">—</p></div>
+      </div>
+
+      <article class="card glass">
+        <div class="card-head">
+          <h2>Ingresos y gastos</h2>
+          <span class="sub">Últimos 6 meses</span>
+        </div>
+        <ul class="legend inline" aria-label="Referencias">
+          <li><span class="swatch" style="background:var(--income)"></span>Ingresos</li>
+          <li><span class="swatch" style="background:var(--expense)"></span>Gastos</li>
+        </ul>
+        <div class="bars" id="barChart"></div>
+      </article>
+
+      <article class="card glass">
+        <div class="card-head">
+          <h2>Gastos por categoría</h2>
+          <span class="sub" id="donutMonthSub"></span>
+        </div>
+        <div class="donut-wrap" id="bigDonut"></div>
+        <table class="cat-table" id="catTable">
+          <thead><tr><th>Categoría</th><th>%</th><th>Monto</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </article>
+    </section>
+
+    <!-- AJUSTES -->
+    <section class="view" id="view-settings" data-title="Ajustes">
+      <article class="card glass settings">
+        <label class="row">
+          <span>Tu nombre</span>
+          <input type="text" id="setName" placeholder="Opcional" maxlength="24" autocomplete="given-name">
+        </label>
+        <label class="row">
+          <span>Moneda</span>
+          <select id="setCurrency">
+            <option value="ARS">Peso argentino ($)</option>
+            <option value="USD">Dólar (US$)</option>
+            <option value="EUR">Euro (€)</option>
+            <option value="UYU">Peso uruguayo</option>
+            <option value="CLP">Peso chileno</option>
+            <option value="MXN">Peso mexicano</option>
+            <option value="COP">Peso colombiano</option>
+            <option value="BRL">Real (R$)</option>
+          </select>
+        </label>
+      </article>
+
+      <article class="card glass settings">
+        <button type="button" class="row action" id="btnExport">
+          <span>Guardar copia de seguridad</span><span class="chev">›</span>
+        </button>
+        <label class="row action">
+          <span>Restaurar copia</span><span class="chev">›</span>
+          <input type="file" id="fileImport" accept="application/json,.json" hidden>
+        </label>
+        <button type="button" class="row action" id="btnDemo">
+          <span>Cargar datos de ejemplo</span><span class="chev">›</span>
+        </button>
+        <button type="button" class="row action danger" id="btnReset">
+          <span>Borrar todo</span><span class="chev">›</span>
+        </button>
+      </article>
+
+      <p class="footnote">
+        Tus datos se guardan solo en este teléfono. Hacé una copia de seguridad de vez en cuando.
+      </p>
+    </section>
+  </main>
+
+  <button type="button" class="fab" id="fab" aria-label="Agregar movimiento">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+
+  <nav class="tabbar glass" aria-label="Secciones">
+    <button type="button" class="active" data-view="home">
+      <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button type="button" data-view="list">
+      <svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></svg>
+      <span>Movimientos</span>
+    </button>
+    <span class="tab-spacer" aria-hidden="true"></span>
+    <button type="button" data-view="charts">
+      <svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>
+      <span>Gráficos</span>
+    </button>
+    <button type="button" data-view="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <span>Ajustes</span>
+    </button>
+  </nav>
+
+  <!-- HOJA PARA CARGAR / EDITAR -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <form class="sheet glass-strong" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden novalidate>
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <button type="button" class="link" id="sheetCancel">Cancelar</button>
+      <h3 id="sheetTitle">Nuevo movimiento</h3>
+      <button type="submit" class="link strong" id="sheetSave">Guardar</button>
+    </div>
+
+    <div class="segmented type-switch" id="typeSwitch">
+      <button type="button" class="active" data-type="gasto">Gasto</button>
+      <button type="button" data-type="ingreso">Ingreso</button>
+    </div>
+
+    <label class="amount">
+      <span class="amount-symbol" id="amountSymbol">$</span>
+      <input type="text" id="amount" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Monto">
+    </label>
+
+    <div class="chips" id="catChips" role="radiogroup" aria-label="Categoría"></div>
+
+    <div class="fields">
+      <label class="field">
+        <span>Fecha</span>
+        <input type="date" id="date">
+      </label>
+      <label class="field">
+        <span>Nota</span>
+        <input type="text" id="note" placeholder="Ej: almuerzo con amigos" maxlength="60" autocomplete="off">
+      </label>
+    </div>
+
+    <button type="button" class="delete-btn" id="sheetDelete" hidden>Eliminar movimiento</button>
+  </form>
+
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
