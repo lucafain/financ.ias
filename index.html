@@ -134,6 +134,20 @@
 
     <!-- AJUSTES -->
     <section class="view" id="view-settings" data-title="Ajustes">
+      <article class="card glass settings" id="accountIn" hidden>
+        <div class="row"><span>Cuenta</span><span class="muted ellipsis" id="accEmail"></span></div>
+        <button type="button" class="row action" id="btnSync">
+          <span>Sincronización</span>
+          <span class="muted sync-status"><i class="sync-dot ok" id="accDot"></i><span id="accStatus">Al día</span></span>
+        </button>
+        <button type="button" class="row action danger" id="btnLogout"><span>Cerrar sesión</span><span class="chev">›</span></button>
+      </article>
+      <article class="card glass settings" id="accountOut" hidden>
+        <button type="button" class="row action" id="btnLogin">
+          <span><b>Guardar en la nube</b><br><small class="muted">Iniciá sesión o creá una cuenta</small></span><span class="chev">›</span>
+        </button>
+      </article>
+
       <article class="card glass settings">
         <label class="row">
           <span>Tu nombre</span>
@@ -170,9 +184,7 @@
         </button>
       </article>
 
-      <p class="footnote">
-        Tus datos se guardan solo en este teléfono. Hacé una copia de seguridad de vez en cuando.
-      </p>
+      <p class="footnote" id="storageNote"></p>
     </section>
   </main>
 
@@ -236,9 +248,32 @@
     <button type="button" class="delete-btn" id="sheetDelete" hidden>Eliminar movimiento</button>
   </form>
 
+  <!-- CUENTA -->
+  <div class="auth" id="auth" hidden>
+    <form class="auth-card glass-strong" id="authForm" novalidate>
+      <img class="auth-logo" src="icons/icon-192.png" alt="" width="64" height="64">
+      <h2 class="auth-title">Finanzas</h2>
+      <p class="auth-sub">Entrá a tu cuenta para guardar tus gastos e ingresos en la nube y verlos desde cualquier dispositivo.</p>
+      <div class="segmented type-switch" id="authMode">
+        <button type="button" class="active" data-mode="login">Entrar</button>
+        <button type="button" data-mode="signup">Crear cuenta</button>
+      </div>
+      <div class="fields">
+        <label class="field"><span>Email</span>
+          <input type="email" id="authEmail" placeholder="vos@mail.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></label>
+        <label class="field"><span>Contraseña</span>
+          <input type="password" id="authPass" placeholder="mínimo 6 caracteres" autocomplete="current-password"></label>
+      </div>
+      <p class="auth-error" id="authError" role="alert"></p>
+      <button type="submit" class="primary-btn" id="authSubmit">Entrar</button>
+      <button type="button" class="link auth-skip" id="authSkip">Seguir sin cuenta</button>
+    </form>
+  </div>
+
   <div class="tooltip" id="tooltip" role="status" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="vendor/supabase.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

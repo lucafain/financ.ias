@@ -205,7 +205,7 @@ h2 { font-size: 16px; font-weight: 650; letter-spacing: -0.01em; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; width: 100%; font-size: 15px; border-top: 1px solid var(--hair); text-align: left; }
 .row:first-child { border-top: 0; }
 .row input, .row select { border: 0; background: none; text-align: right; font-size: 16px; color: var(--ink-2); outline: none; max-width: 60%; }
-.row select { -webkit-appearance: none; appearance: none; direction: rtl; }
+.row select { -webkit-appearance: none; appearance: none; text-align-last: right; }
 .row.action { cursor: pointer; }
 .row.action:active { opacity: .5; }
 .row .chev { color: var(--ink-3); font-size: 20px; }
@@ -268,12 +268,48 @@ h2 { font-size: 16px; font-weight: 650; letter-spacing: -0.01em; }
 .chip.active { border-color: var(--ink); background: #fff; color: var(--ink); }
 .chips.shake { animation: shake .35s; }
 
-.fields { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 16px; background: rgba(255,255,255,0.7); border-radius: 16px; padding: 0 14px; }
+.fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 16px; background: rgba(255,255,255,0.7); border-radius: 16px; padding: 0 14px; }
 .field { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; font-size: 15px; border-top: 1px solid var(--hair); }
 .field:first-child { border-top: 0; }
-.field input { border: 0; background: none; outline: none; text-align: right; font-size: 16px; color: var(--ink-2); flex: 1; min-width: 0; }
+.field input { border: 0; background: none; outline: none; text-align: right; font-size: 16px; color: var(--ink-2); flex: 1; min-width: 0; width: 0; }
 .field input[type="date"] { -webkit-appearance: none; appearance: none; display: flex; justify-content: flex-end; flex: none; }
 .delete-btn { width: 100%; margin-top: 14px; height: 48px; border-radius: 14px; color: var(--danger); font-weight: 600; background: rgba(201,52,52,0.08); }
+
+/* ---------- Cuenta ---------- */
+.muted { color: var(--ink-2); font-weight: 400; }
+.ellipsis { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 65%; }
+.sync-status { display: flex; align-items: center; gap: 7px; font-size: 14px; }
+.sync-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.sync-dot.ok { background: var(--good); }
+.sync-dot.busy { background: #f2a600; }
+.sync-dot.warn { background: var(--danger); }
+.row small { font-size: 12.5px; }
+.row b { font-weight: 600; }
+.row.action > span:first-child { padding: 8px 0; line-height: 1.35; }
+
+.auth {
+  position: fixed; inset: 0; z-index: 80; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center;
+  padding: calc(var(--safe-top) + 20px) 18px calc(var(--safe-bottom) + 20px);
+  background: rgba(238,240,243,0.55);
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+  opacity: 0; transition: opacity .25s; overflow-y: auto;
+}
+.auth.show { opacity: 1; }
+.auth[hidden] { display: none; }
+.auth-card { width: 100%; max-width: 400px; border-radius: 28px; padding: 26px 20px 16px; text-align: center; box-shadow: 0 20px 60px rgba(17,20,24,0.12); }
+.auth-logo { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 6px 18px rgba(17,20,24,0.12); }
+.auth-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-top: 12px; }
+.auth-sub { font-size: 14px; color: var(--ink-2); line-height: 1.45; margin: 6px 4px 18px; }
+.auth .fields { text-align: left; margin-top: 12px; }
+.auth .field span { flex: none; }
+.auth-error { min-height: 20px; color: var(--danger); font-size: 13px; margin: 10px 4px 2px; line-height: 1.4; }
+.primary-btn {
+  width: 100%; height: 50px; border-radius: 15px; margin-top: 4px;
+  background: linear-gradient(160deg, #2e3238, #121417); color: #fff; font-size: 16px; font-weight: 650;
+  box-shadow: 0 8px 20px rgba(17,20,24,0.22);
+}
+.primary-btn:disabled { opacity: .6; }
+.auth-skip { margin-top: 12px; display: inline-block; font-size: 14px; }
 
 /* ---------- Toast ---------- */
 .toast {
